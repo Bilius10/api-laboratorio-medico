@@ -1,0 +1,1 @@
+ALTER TABLE consultas ADD ativo boolean;
