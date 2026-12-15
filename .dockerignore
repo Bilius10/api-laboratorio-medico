@@ -1,0 +1,5 @@
+.git
+*.md
+api/target
+api/.idea
+api/*.iml
