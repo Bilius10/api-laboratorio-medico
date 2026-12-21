@@ -1,0 +1,48 @@
+package med.voll.api.entity;
+
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class VacinaEntityTest {
+
+    @Test
+    void deveCriarVacinaComTodosOsArgumentosEValidarGetters() {
+        VacinaEntity vacina = new VacinaEntity(1L, "BCG", 100, new BigDecimal("25.50"));
+
+        assertEquals(1L, vacina.getId());
+        assertEquals("BCG", vacina.getNome());
+        assertEquals(100, vacina.getQuantidade());
+        assertEquals(new BigDecimal("25.50"), vacina.getValorUnitario());
+    }
+
+    @Test
+    void deveSerIgualQuandoMesmoId() {
+        VacinaEntity vacina1 = new VacinaEntity(1L, "BCG", 100, new BigDecimal("25.50"));
+        VacinaEntity vacina2 = new VacinaEntity(1L, "Pfizer", 200, new BigDecimal("99.90"));
+
+        assertEquals(vacina1, vacina2);
+        assertEquals(vacina1.hashCode(), vacina2.hashCode());
+    }
+
+    @Test
+    void naoDeveSerIgualQuandoIdsDiferentes() {
+        VacinaEntity vacina1 = new VacinaEntity(1L, "BCG", 100, new BigDecimal("25.50"));
+        VacinaEntity vacina2 = new VacinaEntity(2L, "BCG", 100, new BigDecimal("25.50"));
+
+        assertNotEquals(vacina1, vacina2);
+    }
+
+    @Test
+    void deveCriarVacinaComConstrutorSemArgumentos() {
+        VacinaEntity vacina = new VacinaEntity();
+
+        assertNull(vacina.getId());
+        assertNull(vacina.getNome());
+        assertNull(vacina.getQuantidade());
+        assertNull(vacina.getValorUnitario());
+    }
+
+}

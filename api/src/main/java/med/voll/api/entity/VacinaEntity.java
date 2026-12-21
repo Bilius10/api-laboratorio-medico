@@ -1,0 +1,25 @@
+package med.voll.api.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@Table(name = "Vacinas")
+@Entity(name = "Vacina")
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+public class VacinaEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String nome;
+    private Integer quantidade;
+
+    @Column(name = "valor_unitario")
+    private BigDecimal valorUnitario;
+
+}
