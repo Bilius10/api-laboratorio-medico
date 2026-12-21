@@ -26,7 +26,4 @@ public class VacinaEntity {
     @Column(name = "data_validade", nullable = true)
     private LocalDate dataValidade;
 
-    @Column(name = "data_fabricacao", nullable = true)
-    private LocalDate dataFabricacao;
-
 }
