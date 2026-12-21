@@ -29,4 +29,9 @@ public class VacinaEntity {
     @Column(name = "data_fabricacao", nullable = true)
     private LocalDate dataFabricacao;
 
+    private Boolean ativo;
+
+    @Column(name = "nome_fabricante", length = 50)
+    private String nomeFabricante;
+
 }
