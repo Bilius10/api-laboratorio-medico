@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Table(name = "Vacinas")
 @Entity(name = "Vacina")
@@ -21,5 +22,8 @@ public class VacinaEntity {
 
     @Column(name = "valor_unitario")
     private BigDecimal valorUnitario;
+
+    @Column(name = "data_validade", nullable = true)
+    private LocalDate dataValidade;
 
 }
