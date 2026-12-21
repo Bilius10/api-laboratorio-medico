@@ -31,4 +31,7 @@ public class VacinaEntity {
 
     private Boolean ativo;
 
+    @Column(name = "nome_fabricante", length = 50)
+    private String nomeFabricante;
+
 }
