@@ -3,6 +3,7 @@ package med.voll.api.service;
 import med.voll.api.dto.devolve.ApiResponse;
 import med.voll.api.dto.devolve.medico.MedicoCreatedResponse;
 import med.voll.api.dto.devolve.medico.MedicoDeleteResponse;
+import med.voll.api.dto.devolve.medico.MedicoEspecialidadeResponse;
 import med.voll.api.dto.devolve.medico.MedicoListResponse;
 import med.voll.api.dto.devolve.medico.MedicoUpdateResponse;
 import med.voll.api.dto.recebe.medico.DadosAtualizacaoMedico;
@@ -17,6 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 @Service
@@ -59,6 +61,33 @@ public class MedicoService {
                 .toList();
 
         return new ApiResponse<>(HttpStatus.OK, "Medicos com o status ativo true", responseList);
+    }
+
+    public ApiResponse<List<MedicoEspecialidadeResponse>> listarPorEspecialidade(String especialidade){
+
+        if(especialidade == null){
+            throw new EspecialidadeNotFoundException("Especialidade invalida");
+        }
+
+        String normalizada = especialidade.trim().toUpperCase(Locale.ROOT);
+
+        if(!Especialidade.verify(normalizada)){
+            throw new EspecialidadeNotFoundException("Especialidade invalida");
+        }
+
+        Especialidade especialidadeEnum = Especialidade.valueOf(normalizada);
+
+        List<MedicoEspecialidadeResponse> responseList = medicoRepository
+                .findAllByEspecialidadeAndAtivoTrue(especialidadeEnum)
+                .stream()
+                .map(medico -> new MedicoEspecialidadeResponse(
+                        medico.getNome(),
+                        medico.getEmail(),
+                        medico.getTelefone()
+                ))
+                .toList();
+
+        return new ApiResponse<>(HttpStatus.OK, "Medicos ativos da especialidade " + normalizada, responseList);
     }
 
     public ApiResponse<MedicoUpdateResponse> atualizar(DadosAtualizacaoMedico dados){

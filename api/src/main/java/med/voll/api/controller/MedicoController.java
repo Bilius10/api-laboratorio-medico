@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import med.voll.api.dto.devolve.ApiResponse;
 import med.voll.api.dto.devolve.medico.MedicoCreatedResponse;
 import med.voll.api.dto.devolve.medico.MedicoDeleteResponse;
+import med.voll.api.dto.devolve.medico.MedicoEspecialidadeResponse;
 import med.voll.api.dto.devolve.medico.MedicoListResponse;
 import med.voll.api.dto.devolve.medico.MedicoUpdateResponse;
 import med.voll.api.dto.recebe.medico.DadosAtualizacaoMedico;
@@ -40,6 +41,12 @@ public class MedicoController {
     @PreAuthorize("hasRole('VISITANTE')")
     public ResponseEntity<ApiResponse<List<MedicoListResponse>>> listar(){
         return ResponseEntity.status(HttpStatus.OK).body(medicoService.listar());
+    }
+
+    @GetMapping("/especialidade/{especialidade}")
+    @PreAuthorize("hasRole('VISITANTE')")
+    public ResponseEntity<ApiResponse<List<MedicoEspecialidadeResponse>>> listarPorEspecialidade(@PathVariable String especialidade){
+        return ResponseEntity.status(HttpStatus.OK).body(medicoService.listarPorEspecialidade(especialidade));
     }
 
     @PutMapping
