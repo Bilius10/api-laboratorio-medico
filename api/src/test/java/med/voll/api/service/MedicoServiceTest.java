@@ -29,7 +29,7 @@ class MedicoServiceTest {
     private MedicoService medicoService;
 
     @Test
-    @DisplayName("Deve retornar os medicos ativos da especialidade informada")
+    @DisplayName("Deve retornar nome, email, telefone e crm dos medicos ativos da especialidade informada")
     void deveRetornarMedicosAtivosDaEspecialidade() {
         MedicoEntity medico1 = new MedicoEntity(1L, "Joao Silva", "joao@voll.med", "123456", "11999990001", Especialidade.CARDIOLOGIA, null, true);
         MedicoEntity medico2 = new MedicoEntity(2L, "Maria Souza", "maria@voll.med", "654321", "11999990002", Especialidade.CARDIOLOGIA, null, true);
@@ -45,11 +45,13 @@ class MedicoServiceTest {
         assertEquals("Joao Silva", primeiro.nome());
         assertEquals("joao@voll.med", primeiro.email());
         assertEquals("11999990001", primeiro.telefone());
+        assertEquals("123456", primeiro.crm());
 
         MedicoEspecialidadeResponse segundo = response.data().get(1);
         assertEquals("Maria Souza", segundo.nome());
         assertEquals("maria@voll.med", segundo.email());
         assertEquals("11999990002", segundo.telefone());
+        assertEquals("654321", segundo.crm());
 
         verify(medicoRepository).findAllByEspecialidadeAndAtivoTrue(Especialidade.CARDIOLOGIA);
     }

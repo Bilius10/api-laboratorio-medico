@@ -74,7 +74,7 @@ public class MedicoService {
         List<MedicoEntity> medicos = medicoRepository.findAllByEspecialidadeAndAtivoTrue(especialidadeEnum);
 
         List<MedicoEspecialidadeResponse> responseList = medicos.stream()
-                .map(m -> new MedicoEspecialidadeResponse(m.getNome(), m.getEmail(), m.getTelefone()))
+                .map(m -> new MedicoEspecialidadeResponse(m.getNome(), m.getEmail(), m.getTelefone(), m.getCrm()))
                 .toList();
 
         return new ApiResponse<>(HttpStatus.OK, "Medicos ativos da especialidade " + especialidadeEnum.name(), responseList);
