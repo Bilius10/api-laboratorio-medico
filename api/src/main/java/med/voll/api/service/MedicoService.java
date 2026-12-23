@@ -3,6 +3,7 @@ package med.voll.api.service;
 import med.voll.api.dto.devolve.ApiResponse;
 import med.voll.api.dto.devolve.medico.MedicoCreatedResponse;
 import med.voll.api.dto.devolve.medico.MedicoDeleteResponse;
+import med.voll.api.dto.devolve.medico.MedicoEspecialidadeResponse;
 import med.voll.api.dto.devolve.medico.MedicoListResponse;
 import med.voll.api.dto.devolve.medico.MedicoUpdateResponse;
 import med.voll.api.dto.recebe.medico.DadosAtualizacaoMedico;
@@ -59,6 +60,24 @@ public class MedicoService {
                 .toList();
 
         return new ApiResponse<>(HttpStatus.OK, "Medicos com o status ativo true", responseList);
+    }
+
+    public ApiResponse<List<MedicoEspecialidadeResponse>> listarPorEspecialidade(String especialidade){
+
+        if(especialidade == null || especialidade.isBlank()
+                || !Especialidade.verify(especialidade.trim().toUpperCase())){
+            throw new EspecialidadeNotFoundException("Especialidade invalida");
+        }
+
+        Especialidade especialidadeEnum = Especialidade.valueOf(especialidade.trim().toUpperCase());
+
+        List<MedicoEntity> medicos = medicoRepository.findAllByEspecialidadeAndAtivoTrue(especialidadeEnum);
+
+        List<MedicoEspecialidadeResponse> responseList = medicos.stream()
+                .map(m -> new MedicoEspecialidadeResponse(m.getNome(), m.getEmail(), m.getTelefone()))
+                .toList();
+
+        return new ApiResponse<>(HttpStatus.OK, "Medicos ativos da especialidade " + especialidadeEnum.name(), responseList);
     }
 
     public ApiResponse<MedicoUpdateResponse> atualizar(DadosAtualizacaoMedico dados){

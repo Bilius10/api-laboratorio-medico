@@ -1,6 +1,7 @@
 package med.voll.api.repository;
 
 import med.voll.api.entity.MedicoEntity;
+import med.voll.api.enums.Especialidade;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -11,6 +12,8 @@ import java.util.Optional;
 public interface MedicoRepository extends JpaRepository<MedicoEntity, Long> {
 
     List<MedicoEntity> findAllByAtivoTrue();
+
+    List<MedicoEntity> findAllByEspecialidadeAndAtivoTrue(Especialidade especialidade);
 
     Optional<MedicoEntity> findByCrmAndAtivoTrue(String crm);
 }
