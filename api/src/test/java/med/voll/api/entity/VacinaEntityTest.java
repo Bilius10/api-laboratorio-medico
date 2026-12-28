@@ -1,5 +1,6 @@
 package med.voll.api.entity;
 
+import med.voll.api.dto.recebe.vacina.DadosCadastroVacina;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -52,6 +53,24 @@ class VacinaEntityTest {
         assertNull(vacina.getDataFabricacao());
         assertNull(vacina.getAtivo());
         assertNull(vacina.getNomeFabricante());
+    }
+
+    @Test
+    void deveCriarVacinaAPartirDoDtoDeCadastroComAtivoTrue() {
+        LocalDate dataValidade = LocalDate.of(2030, 3, 20);
+        LocalDate dataFabricacao = LocalDate.of(2025, 8, 1);
+        DadosCadastroVacina dados = new DadosCadastroVacina("Influenza", 30, new BigDecimal("45.90"), dataValidade, dataFabricacao, "Sanofi");
+
+        VacinaEntity vacina = new VacinaEntity(dados);
+
+        assertNull(vacina.getId());
+        assertEquals(true, vacina.getAtivo());
+        assertEquals("Influenza", vacina.getNome());
+        assertEquals(30, vacina.getQuantidade());
+        assertEquals(new BigDecimal("45.90"), vacina.getValorUnitario());
+        assertEquals(dataValidade, vacina.getDataValidade());
+        assertEquals(dataFabricacao, vacina.getDataFabricacao());
+        assertEquals("Sanofi", vacina.getNomeFabricante());
     }
 
 }
