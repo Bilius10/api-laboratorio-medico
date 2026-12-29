@@ -2,6 +2,7 @@ package med.voll.api.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import med.voll.api.dto.recebe.vacina.DadosCadastroVacina;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -33,5 +34,15 @@ public class VacinaEntity {
 
     @Column(name = "nome_fabricante", length = 50)
     private String nomeFabricante;
+
+    public VacinaEntity(DadosCadastroVacina dados) {
+        this.ativo = true;
+        this.nome = dados.nome();
+        this.quantidade = dados.quantidade();
+        this.valorUnitario = dados.valorUnitario();
+        this.dataValidade = dados.dataValidade();
+        this.dataFabricacao = dados.dataFabricacao();
+        this.nomeFabricante = dados.nomeFabricante();
+    }
 
 }
